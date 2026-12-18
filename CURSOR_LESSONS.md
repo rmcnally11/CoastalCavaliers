@@ -146,3 +146,10 @@ Read this before you edit. Checked against `main` (`3b6ac05`, 2 Nov 2026) and th
 - Fuel pages do not share this nav or footer. Their header is Waterdog: Home, For boats, For marinas, Supply, Contact. `/fuel/marinas` is not `/marinas`. Leave them. `makers/portal/` is the desk after apply, not one of these marketing pages. Leave it. Do not add a link to `/app`.
 - `/apply` and `/waitlist` no longer share `og-club.jpg`. `og-apply.jpg` and `og-waitlist.jpg` are new 1200×630 files in the same navy, gold bar, and crest layout as `og-makers.jpg`. `og-makers.jpg` and `og-marinas.jpg` were not rewritten. `/assets/img/*` is cached immutable for a year, so a new card needs a new filename.
 - No stylesheet or script changed, so the `?v=` stamps stayed. New nav words are page copy, so the footer build comment moved. Do not bump a stamp for a file you did not edit.
+
+## 2026-12-18 — gitleaks on pull requests and main
+
+- `.github/workflows/gitleaks.yml` scans on `pull_request` and on push to `main`. Checkout is `actions/checkout@v4` with `fetch-depth: 0`. The scan is `gitleaks/gitleaks-action@v2`. The only environment variable is `GITHUB_TOKEN`. This is a personal-account repo, so the action is free. Do not add `GITLEAKS_LICENSE`.
+- `pull-requests: write` is only so the action can comment on the pull request. `contents` stays `read`. The repository default token is read-only.
+- A red result that names a secret stays red. Do not rewrite history, do not add an allowlist, and do not paste the value. Report the file path and the rule id only.
+- There was no workflow under `.github/` before this file. Do not edit some other workflow in a pass that was told to add this scan.
