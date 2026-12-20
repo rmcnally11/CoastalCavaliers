@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261006a">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261220a">
   <style>.page-hero .hero-place{max-width:none!important;width:100%!important}.page-hero h1{font-size:clamp(40px,6.5vw,84px)!important;line-height:1.05!important;max-width:none!important}.page-hero h1 .h1-line{display:block;white-space:nowrap}.page-hero .lede{max-width:48ch!important}</style>
 </head>
 <body>
@@ -88,12 +88,12 @@
           <div class="hp" aria-hidden="true"><label>Do not fill this in<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
           <div class="kick">Ask about a drop</div>
           <h3 style="font-size:22px;margin:10px 0 4px">Tell us about the yard.</h3>
-          <label for="r_marina">Marina name</label><input id="r_marina" name="marina" placeholder="Your marina">
-          <div class="two"><div><label for="r_name">Your name</label><input id="r_name" name="name" placeholder="Name"></div><div><label for="r_role">Role</label><input id="r_role" name="role" placeholder="Harbormaster"></div></div>
-          <div class="two"><div><label for="r_phone">Phone</label><input id="r_phone" name="phone" type="tel" placeholder="(555) 555-0110"></div><div><label for="r_email">Email</label><input id="r_email" name="email" type="email" placeholder="dock@example.com"></div></div>
-          <div class="two"><div><label for="r_city">City</label><input id="r_city" name="city" placeholder="Your harbor city"></div><div><label for="r_slips">Approx. slips</label><input id="r_slips" name="slips" inputmode="numeric" placeholder="1,000"></div></div>
-          <label id="r_drop_label">Drop point</label>
-          <div class="seg" id="r_drop" role="group"><div class="o on" data-v="Cooler">Cooler<small>we supply</small></div><div class="o" data-v="Counter">Counter<small>staffed</small></div><div class="o" data-v="Office">Office<small>hours only</small></div></div>
+          <label for="r_marina">Marina name</label><input id="r_marina" name="marina" autocomplete="organization" placeholder="Your marina">
+          <div class="two"><div><label for="r_name">Your name</label><input id="r_name" name="name" autocomplete="name" placeholder="Name"></div><div><label for="r_role">Role</label><input id="r_role" name="role" autocomplete="organization-title" placeholder="Harbormaster"></div></div>
+          <div class="two"><div><label for="r_phone">Phone</label><input id="r_phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-0110"></div><div><label for="r_email">Email</label><input id="r_email" name="email" type="email" autocomplete="email" placeholder="dock@example.com"></div></div>
+          <div class="two"><div><label for="r_city">City</label><input id="r_city" name="city" autocomplete="address-level2" placeholder="Your harbor city"></div><div><label for="r_slips">Approx. slips</label><input id="r_slips" name="slips" inputmode="numeric" placeholder="1,000"></div></div>
+          <p class="field-label" id="r_drop_label">Drop point</p>
+          <div class="seg" id="r_drop" role="group" aria-labelledby="r_drop_label"><div class="o on" data-v="Cooler">Cooler<small>we supply</small></div><div class="o" data-v="Counter">Counter<small>staffed</small></div><div class="o" data-v="Office">Office<small>hours only</small></div></div>
           <label class="chk" for="r_store"><input type="checkbox" id="r_store" name="shipsStore"> We have a ship&rsquo;s store</label>
           <label for="r_notes">Anything we should know</label><textarea id="r_notes" name="notes" placeholder="Gate access, storm protocol…"></textarea>
           <button class="btn gold fbtn" id="r_btn" type="button" onclick="submitForm('Marina')">Send a request</button>
@@ -136,6 +136,6 @@
       <div class="fbot"><span>&copy; 2026 Coastal Cavaliers &middot; Wherever there is saltwater</span><!-- build marinas-20261124a --><span>Made ashore. Enjoyed aboard.</span></div>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=20261123a" defer></script>
+  <script src="/assets/js/site.js?v=20261220a" defer></script>
 </body>
 </html>

@@ -153,3 +153,11 @@ Read this before you edit. Checked against `main` (`3b6ac05`, 2 Nov 2026) and th
 - `pull-requests: write` is only so the action can comment on the pull request. `contents` stays `read`. The repository default token is read-only.
 - A red result that names a secret stays red. Do not rewrite history, do not add an allowlist, and do not paste the value. Report the file path and the rule id only.
 - There was no workflow under `.github/` before this file. Do not edit some other workflow in a pass that was told to add this scan.
+
+## 2026-12-20 — weekly upkeep
+
+- A `<label>` that captions a choice group, and does not point at one control, is an orphan label. Chrome reports "No label associated with a form field." The visible words stay. The caption is now `<p class="field-label">`, and the group keeps `aria-labelledby`. `.field-label` copies the `label` rule, so the small uppercase caption does not change. This pass did that on the homepage and `/waitlist` plan group, the makers tier and aisles, the marinas drop point, and the three apply hub groups.
+- `/apply` tabs are a tablist. Arrow keys, Home, and End move them, matching How it works. Hidden panes use both `.hidden` and the `hidden` attribute, and the script clears both when a tab opens.
+- `/fuel/` still loads `site.js`, because the club door on that page calls `submitForm`. After a `site.js` change, bump that stamp too. The 23 Nov note that `/fuel/` stayed on `20261101a` is the state before this pass. The stamp is now `20261220a` on every page that loads the script.
+- Live `/.netlify/functions/catalog` still returns `ok: false` and an empty product list. Leave the webhook and the empty-board copy. Do not retarget n8n from this repo.
+- `/app` still warns that `apple-mobile-web-app-capable` is deprecated. Leave `app/` alone on an upkeep pass.
