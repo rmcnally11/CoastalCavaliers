@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20260823a">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261220a">
   <style>.page-hero .hero-place{max-width:none!important;width:100%!important}.page-hero h1{font-size:clamp(40px,6.5vw,84px)!important;line-height:1.05!important;max-width:none!important}.page-hero h1 .h1-line{display:block;white-space:nowrap}.page-hero .lede{max-width:48ch!important}</style>
 </head>
 <body>
@@ -53,20 +53,20 @@
     <section id="hub" style="padding-top:0">
       <div class="wrap hub">
         <div id="form-area">
-          <div class="hub-tabs" role="tablist">
-            <button type="button" class="tab on" data-t="Maker">Maker<small>you make it</small></button>
-            <button type="button" class="tab" data-t="Marina">Marina<small>you host it</small></button>
-            <button type="button" class="tab" data-t="Waitlist">Waitlist<small>you want it</small></button>
+          <div class="hub-tabs" role="tablist" aria-label="Application type">
+            <button type="button" class="tab on" id="hub-tab-maker" data-t="Maker" role="tab" aria-selected="true" aria-controls="hub-pane-maker" tabindex="0">Maker<small>you make it</small></button>
+            <button type="button" class="tab" id="hub-tab-marina" data-t="Marina" role="tab" aria-selected="false" aria-controls="hub-pane-marina" tabindex="-1">Marina<small>you host it</small></button>
+            <button type="button" class="tab" id="hub-tab-waitlist" data-t="Waitlist" role="tab" aria-selected="false" aria-controls="hub-pane-waitlist" tabindex="-1">Waitlist<small>you want it</small></button>
           </div>
           <div class="hub-card">
             <div class="hp" aria-hidden="true"><label>Do not fill this in<input type="text" name="company_website" tabindex="-1" autocomplete="off"></label></div>
-            <div class="pane" data-p="Maker">
+            <div class="pane" id="hub-pane-maker" data-p="Maker" role="tabpanel" aria-labelledby="hub-tab-maker">
               <div class="pitch"><b>Costs nothing to apply.</b> You set your price, make only what sold. We are not signing kitchens yet. Nobody is paid until something sells after this water opens.</div>
-              <div class="two"><div><label for="m_name">Your name</label><input id="m_name" placeholder="Your name"></div><div><label for="m_business">Business name</label><input id="m_business" placeholder="Your business"></div></div>
-              <div class="two"><div><label for="m_city">City</label><input id="m_city" placeholder="Your harbor city"></div><div><label for="m_zip">Zip</label><input id="m_zip" placeholder="Zip"></div></div>
-              <div class="two"><div><label for="m_phone">Phone</label><input id="m_phone" type="tel" placeholder="(555) 555-0148"></div><div><label for="m_email">Email</label><input id="m_email" type="email" placeholder="you@example.com"></div></div>
-              <label>Which are you?</label>
-              <div class="seg" id="m_tier"><div class="o on" data-v="Cottage">Home kitchen<br><small>cottage</small></div><div class="o" data-v="Licensed">Licensed<br><small>commercial</small></div></div>
+              <div class="two"><div><label for="m_name">Your name</label><input id="m_name" autocomplete="name" placeholder="Your name"></div><div><label for="m_business">Business name</label><input id="m_business" autocomplete="organization" placeholder="Your business"></div></div>
+              <div class="two"><div><label for="m_city">City</label><input id="m_city" autocomplete="address-level2" placeholder="Your harbor city"></div><div><label for="m_zip">Zip</label><input id="m_zip" inputmode="numeric" autocomplete="postal-code" placeholder="Zip"></div></div>
+              <div class="two"><div><label for="m_phone">Phone</label><input id="m_phone" type="tel" autocomplete="tel" placeholder="(555) 555-0148"></div><div><label for="m_email">Email</label><input id="m_email" type="email" autocomplete="email" placeholder="you@example.com"></div></div>
+              <p class="field-label" id="m_tier_label">Which are you?</p>
+              <div class="seg" id="m_tier" role="group" aria-labelledby="m_tier_label"><div class="o on" data-v="Cottage">Home kitchen<br><small>cottage</small></div><div class="o" data-v="Licensed">Licensed<br><small>commercial</small></div></div>
               <div id="m_reg_wrap" class="hidden">
                 <label for="m_reg">Registration number</label><input id="m_reg" placeholder="CFP-000000" disabled>
               </div>
@@ -74,29 +74,29 @@
               <div class="two"><div><label for="m_capacity">Weekly run you can actually hit</label><input id="m_capacity" placeholder="40 loaves and 2 dozen rolls"></div><div><label for="m_delivery">Can you get goods to us, or should we pick up?</label><select id="m_delivery"><option>I can bring them</option><option>Please pick up</option></select></div></div>
               <label for="m_notes">Anything else</label><textarea id="m_notes" placeholder="Seasonality…"></textarea>
             </div>
-            <div class="pane hidden" data-p="Marina">
+            <div class="pane hidden" id="hub-pane-marina" data-p="Marina" role="tabpanel" aria-labelledby="hub-tab-marina" hidden>
               <div class="pitch"><b>Zero cost, zero work.</b> An amenity for slip holders.</div>
-              <label for="r_marina">Marina name</label><input id="r_marina" name="marina" placeholder="Your marina">
-              <div class="two"><div><label for="r_name">Your name</label><input id="r_name" name="name" placeholder="Name"></div><div><label for="r_role">Role</label><input id="r_role" name="role" placeholder="Harbormaster"></div></div>
-              <div class="two"><div><label for="r_phone">Phone</label><input id="r_phone" name="phone" type="tel" placeholder="(555) 555-0110"></div><div><label for="r_email">Email</label><input id="r_email" name="email" type="email" placeholder="dock@example.com"></div></div>
-              <div class="two"><div><label for="r_city">City</label><input id="r_city" name="city" placeholder="Your harbor city"></div><div><label for="r_slips">Approx. slips</label><input id="r_slips" name="slips" inputmode="numeric" placeholder="1,000"></div></div>
-              <label id="r_drop_label">Drop point</label>
-              <div class="seg" id="r_drop" role="group"><div class="o on" data-v="Cooler">Cooler<small>we supply</small></div><div class="o" data-v="Counter">Counter<small>staffed</small></div><div class="o" data-v="Office">Office<small>hours only</small></div></div>
+              <label for="r_marina">Marina name</label><input id="r_marina" name="marina" autocomplete="organization" placeholder="Your marina">
+              <div class="two"><div><label for="r_name">Your name</label><input id="r_name" name="name" autocomplete="name" placeholder="Name"></div><div><label for="r_role">Role</label><input id="r_role" name="role" autocomplete="organization-title" placeholder="Harbormaster"></div></div>
+              <div class="two"><div><label for="r_phone">Phone</label><input id="r_phone" name="phone" type="tel" autocomplete="tel" placeholder="(555) 555-0110"></div><div><label for="r_email">Email</label><input id="r_email" name="email" type="email" autocomplete="email" placeholder="dock@example.com"></div></div>
+              <div class="two"><div><label for="r_city">City</label><input id="r_city" name="city" autocomplete="address-level2" placeholder="Your harbor city"></div><div><label for="r_slips">Approx. slips</label><input id="r_slips" name="slips" inputmode="numeric" placeholder="1,000"></div></div>
+              <p class="field-label" id="r_drop_label">Drop point</p>
+              <div class="seg" id="r_drop" role="group" aria-labelledby="r_drop_label"><div class="o on" data-v="Cooler">Cooler<small>we supply</small></div><div class="o" data-v="Counter">Counter<small>staffed</small></div><div class="o" data-v="Office">Office<small>hours only</small></div></div>
               <label class="chk" for="r_store"><input type="checkbox" id="r_store" name="shipsStore"> We have a ship&rsquo;s store</label>
               <label for="r_notes">Anything we should know</label><textarea id="r_notes" name="notes" placeholder="Gate access, storm protocol…"></textarea>
             </div>
-            <div class="pane hidden" data-p="Waitlist">
+            <div class="pane hidden" id="hub-pane-waitlist" data-p="Waitlist" role="tabpanel" aria-labelledby="hub-tab-waitlist" hidden>
               <div class="pitch"><b>Leave your place on the list.</b> Your zip is a vote for the next water.</div>
-              <div class="two"><div><label for="w_name">Your name</label><input id="w_name" placeholder="Name"></div><div><label for="w_email">Email</label><input id="w_email" type="email" placeholder="you@example.com"></div></div>
-              <div class="two"><div><label for="w_zip">Zip</label><input id="w_zip" placeholder="Zip"></div><div><label for="w_city">City</label><input id="w_city" placeholder="City"></div></div>
+              <div class="two"><div><label for="w_name">Your name</label><input id="w_name" autocomplete="name" placeholder="Name"></div><div><label for="w_email">Email</label><input id="w_email" type="email" autocomplete="email" placeholder="you@example.com"></div></div>
+              <div class="two"><div><label for="w_zip">Zip</label><input id="w_zip" inputmode="numeric" autocomplete="postal-code" placeholder="Zip"></div><div><label for="w_city">City</label><input id="w_city" autocomplete="address-level2" placeholder="City"></div></div>
               <label for="w_marina">Marina</label><input id="w_marina" placeholder="Your marina">
               <label for="w_boat">What do you run?</label><select id="w_boat"><option>Sail · cruising</option><option>Center console</option><option>Sportfish</option><option>Trawler</option><option>Charter fleet</option></select>
-              <label>Which plan?</label>
-              <div class="seg" id="w_plan"><div class="o on" data-v="Deckhand">Deckhand<br><small>free, per box</small></div><div class="o" data-v="Cavalier">Cavalier<br><small>$120 at launch</small></div><div class="o" data-v="Commodore">Commodore<br><small>$360 at launch</small></div></div>
+              <p class="field-label" id="w_plan_label">Which plan?</p>
+              <div class="seg" id="w_plan" role="radiogroup" aria-labelledby="w_plan_label"><div class="o on" data-v="Deckhand">Deckhand<br><small>free, per box</small></div><div class="o" data-v="Cavalier">Cavalier<br><small>$120 at launch</small></div><div class="o" data-v="Commodore">Commodore<br><small>$360 at launch</small></div></div>
               <label for="w_notes">Anything else</label><textarea id="w_notes" placeholder="Notes…"></textarea>
             </div>
             <button class="btn dark fbtn go" id="submit" type="button">Send it</button>
-            <div id="err"></div>
+            <div id="err" role="alert"></div>
             <p class="note">We read every one. You will hear by email. <a href="/privacy.html">Privacy</a>.</p>
           </div>
         </div>
@@ -117,6 +117,6 @@
       <div class="fbot"><span>&copy; 2026 Coastal Cavaliers &middot; Wherever there is saltwater</span><!-- build apply-20261124a --><span>Made ashore. Enjoyed aboard.</span></div>
     </div>
   </footer>
-  <script src="/assets/js/site.js?v=20261123a" defer></script>
+  <script src="/assets/js/site.js?v=20261220a" defer></script>
 </body>
 </html>

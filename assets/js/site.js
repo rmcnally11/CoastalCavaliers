@@ -773,7 +773,7 @@ en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.u
   href();
 })();
 
-/* build js-20261006a */
+/* build js-20261220a */
 
 /* Live catalog — homepage “This week aboard”. Never fall back to the example box. */
 (function () {
@@ -903,15 +903,33 @@ document.querySelectorAll(".how-tab").forEach(function (tab) {
       var on = t.getAttribute("data-t") === type;
       t.classList.toggle("on", on);
       t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
     });
     document.querySelectorAll(".pane").forEach(function (p) {
-      p.classList.toggle("hidden", p.getAttribute("data-p") !== type);
+      var on = p.getAttribute("data-p") === type;
+      p.classList.toggle("hidden", !on);
+      if (on) p.removeAttribute("hidden");
+      else p.setAttribute("hidden", "");
     });
     var err = document.getElementById("err");
     if (err) err.innerHTML = "";
   }
   tabs.forEach(function (t) {
     t.addEventListener("click", function () { show(t.getAttribute("data-t")); });
+    t.addEventListener("keydown", function (e) {
+      var list = [].slice.call(tabs);
+      var i = list.indexOf(t);
+      if (i < 0) return;
+      var next = -1;
+      if (e.key === "ArrowRight") next = (i + 1) % list.length;
+      else if (e.key === "ArrowLeft") next = (i - 1 + list.length) % list.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = list.length - 1;
+      else return;
+      e.preventDefault();
+      show(list[next].getAttribute("data-t"));
+      list[next].focus();
+    });
   });
   var btn = document.getElementById("submit");
   if (btn) btn.addEventListener("click", function () { submitForm(current); });
