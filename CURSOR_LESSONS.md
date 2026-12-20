@@ -146,3 +146,11 @@ Read this before you edit. Checked against `main` (`3b6ac05`, 2 Nov 2026) and th
 - Fuel pages do not share this nav or footer. Their header is Waterdog: Home, For boats, For marinas, Supply, Contact. `/fuel/marinas` is not `/marinas`. Leave them. `makers/portal/` is the desk after apply, not one of these marketing pages. Leave it. Do not add a link to `/app`.
 - `/apply` and `/waitlist` no longer share `og-club.jpg`. `og-apply.jpg` and `og-waitlist.jpg` are new 1200×630 files in the same navy, gold bar, and crest layout as `og-makers.jpg`. `og-makers.jpg` and `og-marinas.jpg` were not rewritten. `/assets/img/*` is cached immutable for a year, so a new card needs a new filename.
 - No stylesheet or script changed, so the `?v=` stamps stayed. New nav words are page copy, so the footer build comment moved. Do not bump a stamp for a file you did not edit.
+
+## 2026-12-20 — weekly upkeep
+
+- A `<label>` that captions a choice group, and does not point at one control, is an orphan label. Chrome reports "No label associated with a form field." The visible words stay. The caption is now `<p class="field-label">`, and the group keeps `aria-labelledby`. `.field-label` copies the `label` rule, so the small uppercase caption does not change. This pass did that on the homepage and `/waitlist` plan group, the makers tier and aisles, the marinas drop point, and the three apply hub groups.
+- `/apply` tabs are a tablist. Arrow keys, Home, and End move them, matching How it works. Hidden panes use both `.hidden` and the `hidden` attribute, and the script clears both when a tab opens.
+- `/fuel/` still loads `site.js`, because the club door on that page calls `submitForm`. After a `site.js` change, bump that stamp too. The 23 Nov note that `/fuel/` stayed on `20261101a` is the state before this pass. The stamp is now `20261220a` on every page that loads the script.
+- Live `/.netlify/functions/catalog` still returns `ok: false` and an empty product list. Leave the webhook and the empty-board copy. Do not retarget n8n from this repo.
+- `/app` still warns that `apple-mobile-web-app-capable` is deprecated. Leave `app/` alone on an upkeep pass.
